@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TaxYapper · Aplikasi Pemandu Pajak</title>
+<meta name="description" content="Kumpulan aplikasi pemandu pajak yang mudah dipakai: pengurangan sanksi, pajak belanja instansi pemerintah, dan lainnya.">
+<meta property="og:title" content="TaxYapper · Aplikasi Pemandu Pajak">
+<meta property="og:description" content="Kumpulan aplikasi pemandu pajak yang mudah dipakai: pengurangan sanksi, pajak belanja instansi pemerintah, dan lainnya.">
+<meta property="og:url" content="https://taxyapper.my.id/">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0f3d91">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%230f3d91'/%3E%3Cpath d='M18 22h28M32 22v24' stroke='%23ffd54a' stroke-width='7' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --biru:#0f3d91; --biru-tua:#0a2a66; --biru-muda:#eaf1ff;
+    --kuning:#ffd54a; --teks:#1b2333; --abu:#5b6577; --garis:#dde3ee; --latar:#f6f8fc;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--teks);background:var(--latar);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+
+  header{background:var(--biru);color:#fff;position:relative;overflow:hidden}
+  header::after{content:"";position:absolute;right:-120px;top:-140px;width:420px;height:420px;border-radius:50%;border:60px solid rgba(255,213,74,.12)}
+  .top{display:flex;align-items:center;gap:12px;padding:22px 0}
+  .logo{width:40px;height:40px;border-radius:11px;background:#fff;display:grid;place-items:center;flex:none}
+  .logo svg{width:24px;height:24px}
+  .brand{font-weight:800;font-size:1.25rem;letter-spacing:-.01em}
+  .brand span{color:var(--kuning)}
+  .hero{padding:28px 0 64px;position:relative;z-index:1;max-width:640px}
+  .hero h1{font-size:clamp(1.75rem,4.5vw,2.6rem);line-height:1.2;font-weight:800;letter-spacing:-.02em}
+  .hero h1 mark{background:none;color:var(--kuning)}
+  .hero p{margin-top:14px;font-size:1.05rem;color:#d6e2ff}
+
+  main{margin-top:-36px;position:relative;z-index:2;padding-bottom:48px}
+  .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+  .card{background:#fff;border:1px solid var(--garis);border-radius:18px;padding:24px;display:flex;flex-direction:column;box-shadow:0 6px 20px rgba(15,61,145,.06);transition:transform .15s,box-shadow .15s}
+  a.card{text-decoration:none}
+  a.card:hover,a.card:focus-visible{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,61,145,.14);outline:none;border-color:#b9c9ea}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:14px}
+  .no{font-weight:800;font-size:.85rem;color:var(--biru);background:var(--biru-muda);border-radius:8px;padding:4px 10px}
+  .status{font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:#e5f6ec;color:#17723f}
+  .card h2{font-size:1.2rem;line-height:1.35;font-weight:700}
+  .card p{margin-top:8px;color:var(--abu);font-size:.95rem;flex:1}
+  .go{margin-top:18px;display:inline-flex;align-items:center;gap:8px;align-self:flex-start;background:var(--biru);color:#fff;font-weight:700;font-size:.95rem;padding:10px 18px;border-radius:10px}
+  a.card:hover .go{background:var(--biru-tua)}
+  .url{margin-top:10px;font-size:.8rem;color:#8a93a5;word-break:break-all}
+
+  .card.soon{background:transparent;border:2px dashed var(--garis);box-shadow:none}
+  .card.soon .status{background:#fff6d6;color:#8a6500}
+  .card.soon .no{background:#eef0f4;color:var(--abu)}
+  .card.soon h2{color:#475166}
+
+  .note{margin-top:28px;background:#fff;border:1px solid var(--garis);border-left:4px solid var(--kuning);border-radius:12px;padding:16px 18px;font-size:.92rem;color:var(--abu)}
+  .note b{color:var(--teks)}
+
+  footer{border-top:1px solid var(--garis);background:#fff;padding:26px 0;font-size:.88rem;color:var(--abu)}
+  footer p+p{margin-top:6px}
+  footer a{color:var(--biru);font-weight:600;text-decoration:none}
+
+  @media (max-width:680px){
+    .grid{grid-template-columns:1fr}
+    .hero{padding:16px 0 56px}
+    .card{padding:20px}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M5 7h14M12 7v12" stroke="#0f3d91" stroke-width="3.2" stroke-linecap="round" fill="none"/></svg>
+      </div>
+      <div class="brand">Tax<span>Yapper</span></div>
+    </div>
+    <div class="hero">
+      <h1>Urusan pajak, <mark>dipandu langkah demi langkah.</mark></h1>
+      <p>Pilih aplikasi sesuai kebutuhanmu. Semua gratis, bisa dibuka dari HP, dan tidak perlu mendaftar.</p>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="grid">
+
+    <a class="card" href="https://psa.taxyapper.my.id/">
+      <div class="head"><span class="no">01</span><span class="status">Tersedia</span></div>
+      <h2>Pemandu Pengurangan Sanksi</h2>
+      <p>Cek tarif pengurangan atau penghapusan sanksi administratif menurut KEP-239/PJ/2026, buat surat permohonan dalam format Word, dan pelajari cara mengajukannya.</p>
+      <span class="go">Buka aplikasi →</span>
+      <span class="url">psa.taxyapper.my.id</span>
+    </a>
+
+    <a class="card" href="https://belanjainstansi.taxyapper.my.id/">
+      <div class="head"><span class="no">02</span><span class="status">Tersedia</span></div>
+      <h2>Pemandu Pajak Belanja Instansi Pemerintah</h2>
+      <p>Panduan pajak yang perlu dipotong atau dipungut bendahara atas belanja instansi pemerintah.</p>
+      <span class="go">Buka aplikasi →</span>
+      <span class="url">belanjainstansi.taxyapper.my.id</span>
+    </a>
+
+    <div class="card soon" aria-disabled="true">
+      <div class="head"><span class="no">03</span><span class="status">Segera hadir</span></div>
+      <h2>Pemandu Pemotongan PPh atas Biaya Wajib Pajak Badan</h2>
+      <p>Panduan pemotongan PPh atas biaya yang dikeluarkan oleh Wajib Pajak Badan.</p>
+    </div>
+
+    <div class="card soon" aria-disabled="true">
+      <div class="head"><span class="no">04</span><span class="status">Segera hadir</span></div>
+      <h2>Aplikasi berikutnya</h2>
+      <p>Sedang disiapkan. Nantikan pemandu pajak lainnya di sini.</p>
+    </div>
+
+  </div>
+
+  <div class="note">
+    <b>Catatan:</b> hasil setiap aplikasi adalah panduan, bukan keputusan. Untuk kepastian, hubungi Kring Pajak 1500200 atau KPP tempat Anda terdaftar.
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Disusun oleh <b>Andreas Zebua</b>, Penyuluh Pajak KPP Pratama Bandung Bojonagara. Aplikasi-aplikasi ini disusun secara pribadi sebagai alat bantu edukasi, bukan aplikasi resmi Direktorat Jenderal Pajak.</p>
+    <p>Masukan dan perbaikan: <a href="mailto:penyuluhan428@gmail.com">penyuluhan428@gmail.com</a> · Instagram <a href="https://instagram.com/tax.in.talk" target="_blank" rel="noopener">@tax.in.talk</a></p>
+  </div>
+</footer>
+
+</body>
+</html>
